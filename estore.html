@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+
+<head>
+    
+    <title>PepsiCo Premium Store</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            color: #333;
+            background: #f0f0f0;
+        }
+
+        /* Header */
+        .header {
+            background: #1a1a2e;
+            color: white;
+            padding: 1rem;
+            position: sticky;
+            top: 0;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: bold;
+        }
+
+        .nav-buttons {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .nav-btn {
+            padding: 0.5rem 1rem;
+            background: #ff6b6b;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .nav-btn:hover {
+            background: #e55a5a;
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            padding: 3rem 1rem;
+            background: #667eea;
+            color: white;
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+        }
+
+        .cta-button {
+            padding: 0.8rem 1.5rem;
+            background: #ff6b6b;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .cta-button:hover {
+            background: #e55a5a;
+        }
+
+        /* Products Section */
+        .products-section {
+            padding: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 10px;
+            padding: 1rem;
+            text-align: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .product-image {
+            width: 100%;
+            max-width: 150px;
+            height: 150px;
+            object-fit: contain;
+            margin-bottom: 1rem;
+        }
+
+        .product-title {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .product-description {
+            color: #666;
+            margin-bottom: 1rem;
+        }
+
+        .product-price {
+            font-size: 1.5rem;
+            color: #ff6b6b;
+            margin-bottom: 1rem;
+        }
+
+        .btn {
+            padding: 0.5rem 1rem;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            background: #ff6b6b;
+            color: white;
+        }
+
+        .btn-secondary {
+            background: white;
+            color: #ff6b6b;
+            border: 1px solid #ff6b6b;
+        }
+
+        .btn:hover {
+            opacity: 0.9;
+        }
+
+        /* Footer */
+        .footer {
+            background: #1a1a2e;
+            color: white;
+            text-align: center;
+            padding: 1rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav-container {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="nav-container">
+            <div class="logo">PepsiCo Premium</div>
+            <div class="nav-buttons">
+                <button class="nav-btn" onclick="scrollToSection('products')">Shop</button>
+                <button class="nav-btn" onclick="showCart()">Cart (0)</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <h1>Premium Collection 2025</h1>
+        <p>Discover our exclusive limited edition beverages.</p>
+        <button class="cta-button" onclick="scrollToSection('products')">Explore Collection</button>
+    </section>
+
+    <!-- Products Section -->
+    <section id="products" class="products-section">
+        <h2 class="section-title">Featured Products</h2>
+        <div class="products-grid">
+            <div class="product-card">
+                <img src="https://cdn.mos.cms.futurecdn.net/Ua94m4SEkejmRpDyjbmxj4-650-80.png.webp" alt="Pepsi Limited Edition" class="product-image">
+                <h3 class="product-title">Pepsi 100th Anniversary</h3>
+                <p class="product-description">Limited edition celebrating 100 years of Pepsi.</p>
+                <div class="product-price">₹2,999</div>
+                <div>
+                    <button class="btn btn-primary" onclick="addToCart('pepsi-100th', 2999)">Add to Cart</button>
+                    <button class="btn btn-secondary" onclick="addToWishlist('pepsi-100th')">Wishlist</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1629203851122-3726ecdf080e?w=300" alt="Pepsi Crystal" class="product-image">
+                <h3 class="product-title">Pepsi Crystal Revival</h3>
+                <p class="product-description">Iconic clear cola from the 90s relaunched.</p>
+                <div class="product-price">₹1,499</div>
+                <div>
+                    <button class="btn btn-primary" onclick="addToCart('pepsi-crystal', 1499)">Add to Cart</button>
+                    <button class="btn btn-secondary" onclick="addToWishlist('pepsi-crystal')">Wishlist</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>&copy; 2025 PepsiCo Premium Store. All Rights Reserved.</p>
+    </footer>
+
+    
+</body>
+</html>
